@@ -149,7 +149,7 @@ const watch=new IntersectionObserver(e=>{if(!gate){vis=e[0].isIntersecting;wake(
 function boot3D(){if(!window.THREE){if(boot3D.t||!window.NX_THREE)return fail();boot3D.t=1;const s=document.createElement("script");s.src=NX_THREE;s.onload=boot3D;s.onerror=fail;document.head.append(s);return}try{st=NexusStage(gl,{geo:GEO,tex:TEX,lite:innerWidth<700,onload:()=>{born=performance.now();wake();$$('.hold').forEach(x=>{x.style.opacity=0;setTimeout(()=>x.remove(),500)})}});window.nexusStage=st;if(!gate){host=hero;st.mount(hero)}}catch(e){st=null;fail()}}
 
 /* pages: every link is a real address, sections open inside their page */
-const SEC={people:"home",leak:"home",days:"home",ask:"brain",uses:"brain",build:"brain",safety:"brain",audit:"brain",demo:"system",numbers:"system"};
+const SEC={people:"home",trades:"home",founder:"home",leak:"home",days:"home",ask:"brain",uses:"brain",build:"brain",safety:"brain",audit:"brain",demo:"system",numbers:"system"};
 const need=e=>{const a=e.target.closest("[data-need],[data-msg]");if(!a)return;if(a.dataset.need){$("#cNeed").value=a.dataset.need;if(/^I’d like to add this module/.test($("#cMsg").value))$("#cMsg").value=""}if(a.dataset.msg){$("#cNeed").value="Not sure yet, help me map it";$("#cMsg").value=a.dataset.msg}};
 document.addEventListener("click",need);
 $$("[data-mod]").forEach(b=>b.addEventListener("click",()=>{mod(b.dataset.mod);if(b.tagName==="BUTTON")location.hash="#modules"}));
