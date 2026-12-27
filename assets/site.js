@@ -111,18 +111,18 @@ $("#faqs").innerHTML=[
 ["Do I have to change my phone number or tools?","No. It connects around the number, calendar and pipeline you already use. If something should change, we map it with you first."]
 ].map((f,i)=>`<details ${i?"":"open"}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
 
-/* contact: posts to FormSubmit, which emails hello@linexusai.tech. Nothing is shown as sent unless the service confirms it. */
-/* Paste the Web3Forms key here to switch the form to it. The key is public by design. Until then it uses FormSubmit. */
-const W3_KEY="";
+/* contact: posts to Web3Forms, which emails us. Nothing is shown as sent unless the service confirms it. */
+/* Web3Forms access key: public by design, it can only send to our inbox. */
+const W3_KEY="f34fea39-8046-434d-a4e2-117741de7c4a";
 const form=$("#form");
 form.onsubmit=async e=>{e.preventDefault();const note=$("#mailNote"),btn=$("#send"),d=Object.fromEntries(new FormData(form));if(d._honey)return;
   btn.disabled=true;btn.textContent="Sending";note.textContent="";let ok=false,why="",t0=Date.now();
   try{const go=(u,x)=>fetch(u,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(x)});const {_honey,...lead}=d,subj="Website lead: "+(d.business||d.name);
-    const r=await(W3_KEY?go("https://api.web3forms.com/submit",{...lead,access_key:W3_KEY,subject:subj,from_name:"linexusai.tech"}):go("https://formsubmit.co/ajax/hello@linexusai.tech",{...lead,_subject:subj,_template:"table",_captcha:"false"}));const x=await r.json();ok=r.ok&&String(x.success)==="true";if(!ok)why="status "+r.status+", "+String(x.message||"").slice(0,90)}catch(err){why=err.name}
+    const r=await go("https://api.web3forms.com/submit",{...lead,access_key:W3_KEY,subject:subj,from_name:"linexusai.tech"});const x=await r.json();ok=r.ok&&String(x.success)==="true";if(!ok)why="status "+r.status+", "+String(x.message||"").slice(0,90)}catch(err){why=err.name}
   if(!ok)why+=", "+Math.round((Date.now()-t0)/1000)+"s";
   btn.disabled=false;btn.textContent="Send message";
   if(ok){window.nxTrack&&nxTrack("form-sent");form.innerHTML='<h3>Message sent</h3><p style="margin:.6rem 0 1.4rem">Thanks. We’ll reply by email. If you’d rather pick a time now, book a 15-minute look.</p><a class="btn pri" target="_blank" rel="noopener" href="'+CAL+'">Book a 15-minute look</a>'}
-  else{const s="mailto:hello@linexusai.tech?subject="+encodeURIComponent("Website inquiry")+"&body="+encodeURIComponent(Object.entries(d).filter(([k,v])=>v&&k[0]!=="_").map(([k,v])=>k+": "+v).join("\n"));note.innerHTML=(why.startsWith('TimeoutError')?'We couldn’t confirm that one went through. To be sure it reaches us, ':'That didn’t send. Your message is still here. ')+'<a href="'+s.replace(/"/g,"&quot;").replace(/'/g,"%27")+'">send it by email</a> or write to hello@linexusai.tech. <span class="note"></span>';note.lastElementChild.textContent="Error: "+why}};
+  else{const s="mailto:hello@linexusai.tech?subject="+encodeURIComponent("Website inquiry")+"&body="+encodeURIComponent(Object.entries(d).filter(([k,v])=>v&&k[0]!=="_").map(([k,v])=>k+": "+v).join("\n"));note.innerHTML=(why.startsWith('TimeoutError')?'We couldn’t confirm that one went through. To be sure it reaches us, ':'That didn’t send. Your message is still here. To reach us now, ')+'<a href="'+s.replace(/"/g,"&quot;").replace(/'/g,"%27")+'">send it by email</a> or write to hello@linexusai.tech. <span class="note"></span>';note.lastElementChild.textContent="Error: "+why}};
 
 /* video */
 const vid=$("#vid");let ready=0;
