@@ -1,6 +1,6 @@
 /* Shared by every page: menu, booking clicks, illustrations, and visit counting.
-   Visit counting stays off until NX_COUNTER holds our GoatCounter address, e.g. "https://CODE.goatcounter.com/count". It uses no cookies. */
-const NX_COUNTER="";
+   Visits are counted with GoatCounter, which uses no cookies. */
+const NX_COUNTER="https://li-nexus-ai.goatcounter.com/count";
 let nxLast="";
 function nxSend(o){if(window.goatcounter&&goatcounter.count)goatcounter.count(o);else if(NX_COUNTER)(window.nxQ=window.nxQ||[]).push(o)}
 function nxTrack(n){nxSend({path:n,title:n,event:true})}
