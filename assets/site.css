@@ -52,7 +52,8 @@ header{position:sticky;top:0;z-index:90;background:rgba(0,3,12,.94);border-botto
 .links a.on:not(.btn){color:#fff}.links a.on:not(.btn)::after{content:"";position:absolute;left:.72rem;right:.72rem;bottom:.3rem;height:3px;background:var(--cyan)}
 .links .btn{min-height:44px;padding:.5rem 1.1rem;font-size:.95rem;margin-left:.5rem}
 #menuBtn{display:none;margin-left:auto;background:#0d2a62;border:0;min-height:44px;padding:.4rem 1rem;font-weight:700}
-@media(max-width:1000px){#menuBtn{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#020818;border-bottom:1px solid var(--line);padding:.6rem 20px 1.2rem}.links.open{display:flex}.links a:not(.btn){font-size:1.12rem;padding:.8rem 0;border-bottom:1px solid #0d2147}.links a.on:not(.btn)::after{display:none}.links a.on:not(.btn){color:var(--cyan)}.links .btn{margin:1rem 0 0;min-height:52px}}
+.navbook{display:none}
+@media(max-width:1000px){.navbook{display:inline-flex;margin-left:auto;min-height:44px;padding:.4rem .95rem;font-size:.95rem;white-space:nowrap}#menuBtn{margin-left:0}#menuBtn{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#020818;border-bottom:1px solid var(--line);padding:.6rem 20px 1.2rem}.links.open{display:flex}.links a:not(.btn){font-size:1.12rem;padding:.8rem 0;border-bottom:1px solid #0d2147}.links a.on:not(.btn)::after{display:none}.links a.on:not(.btn){color:var(--cyan)}.links .btn{margin:1rem 0 0;min-height:52px}}
 .page{display:none}.page.on{display:block}
 /* hero */
 .hero{padding:0;overflow:hidden;background:#000206}
@@ -190,3 +191,4 @@ footer{background:#000206;border-top:1px solid var(--line);padding:3.4rem 0 max(
 .you{display:flex;gap:1rem;align-items:center;margin-top:1.5rem}.you img{width:76px;height:85px;object-fit:cover;flex:none;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 @media(max-width:760px){.founder{grid-template-columns:minmax(0,1fr)}.face{max-width:330px}}
 #form:focus{outline:0}
+@media(max-width:480px){.nav{gap:.55rem;padding:.5rem 14px}.brand{gap:.4rem}.nav .brand .lm{width:58px}.nav .brand .lw{width:104px}#menuBtn{padding:.4rem .8rem}}
