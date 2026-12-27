@@ -7,12 +7,12 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://linexusai.tech/"><meta property="og:title" content="LI Nexus AI"><meta property="og:description" content="LI Nexus AI builds your company its own AI brain. It answers every call, books the job, follows up, and gives your techs answers in the field."><meta property="og:image" content="https://linexusai.tech/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000206">
 <link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "LI Nexus AI", "url": "https://linexusai.tech/", "logo": "https://linexusai.tech/assets/share.jpg", "email": "hello@linexusai.tech", "sameAs": ["https://www.linkedin.com/company/li-nexus-ai/"]}</script>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" id="defs"></svg>
 <div id="intro" role="dialog" aria-label="LI Nexus AI 3D logo">
-  <div id="gl"></div><div class="vig"></div>
+  <div id="gl"></div><script>try{if(location.hash?location.hash!="#logo":localStorage.getItem("nx-intro"))document.getElementById("intro").style.display="none"}catch(e){}</script><div class="vig"></div>
   <button id="skip" class="btn" type="button">Skip</button>
   <div class="gate">
     <span class="lw" role="img" aria-label="LI Nexus AI"></span><span class="lt" role="img" aria-label="Connect. Automate. Scale."></span><span class="flare"></span>
@@ -51,6 +51,10 @@
     <div><h3>You try to stump it</h3><p>We run 30 real questions from you and fix anything that’s wrong.</p></div>
     <div><h3>It goes to work</h3><p>It answers, books and follows up. You get a weekly report of what it did.</p></div></div>
     <div class="row"><a class="btn pri" href="#offer">See the plans</a><a class="btn" href="#audit">Get a free workflow audit</a></div></div></section>
+
+  <section class="leak" id="trades"><div class="wrap"><div class="head"><h2>Built for the trades</h2><p class="lead">See what it does with the calls you get every week.</p></div><div class="two">
+    <a class="trade" href="hvac/"><span class="pic cut"><svg data-scene="scTech" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></span><b>AI for HVAC companies</b><span>No-cool nights, tune-ups, replacement estimates</span></a>
+    <a class="trade" href="plumbing/"><span class="pic cut"><svg data-scene="scPlumb" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></span><b>AI for plumbing companies</b><span>Leaks after hours, water heaters, drain calls</span></a></div></div></section>
 
   <section><div class="wrap cta"><div><h2>See what your phone could be doing</h2><p class="lead">Fifteen minutes. We map where calls and leads slip away, show you what your system would do, and tell you if it isn’t a fit.</p><div class="row"><a class="btn pri" data-cal>Book a 15-minute look</a><a class="btn" href="#contact">Send a message</a></div></div><span class="lm" role="img" aria-label="LI Nexus AI logo"></span></div></section>
 </div>
@@ -109,13 +113,14 @@
 <div class="page" data-page="faq"><section><div class="wrap" style="max-width:900px"><div class="head"><h2>Straight answers</h2></div><div id="faqs"></div><div class="row"><a class="btn pri" data-cal>Book a 15-minute look</a><a class="btn" href="#contact">Send a message</a></div></div></section></div>
 
 <div class="page" data-page="contact"><section><div class="wrap two"><div><h2>Let’s build your Nexus</h2><p class="lead">The fastest way in is the 15-minute look. You can also write to us here.</p><div class="ways" style="margin-top:1.4rem"><a data-cal><b>Book a call</b>cal.com/li-nexusai-eb5rtl/15-min-look</a><a href="mailto:hello@linexusai.tech"><b>Email</b>hello@linexusai.tech</a><a href="https://www.linkedin.com/company/li-nexus-ai/" target="_blank" rel="noopener"><b>LinkedIn</b>linkedin.com/company/li-nexus-ai</a></div><p class="note" style="margin-top:1rem">Atlanta metro, Georgia</p></div>
-  <form class="box" id="form"><h3>Send a message</h3><label for="cName">Your name</label><input id="cName" autocomplete="name"><label for="cBiz">Your business</label><input id="cBiz" autocomplete="organization"><label for="cNeed">What do you need?</label><select id="cNeed"><option>A free 45-minute workflow audit</option><option>Front desk plan</option><option>Shop brain plan</option><option>Shop operator plan</option><option>A custom AI agent</option><option>Not sure yet, help me map it</option></select><label for="cMsg">Anything else?</label><textarea id="cMsg" rows="4"></textarea>
-  <div class="row"><a class="btn pri" id="mail" href="mailto:hello@linexusai.tech">Open in my email app</a><button class="btn" type="button" id="copy">Copy message</button></div><p class="note" id="mailNote" role="status" style="margin-top:.9rem">Nothing is sent until you press send in your email app. If it doesn’t open, copy the message and email hello@linexusai.tech.</p></form></div></section></div>
+  <form class="box" id="form"><h3>Send a message</h3><label for="cName">Your name</label><input id="cName" name="name" autocomplete="name" required><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" autocomplete="email" required><label for="cPhone">Phone <span class="note">(optional)</span></label><input id="cPhone" name="phone" type="tel" autocomplete="tel"><label for="cBiz">Your business</label><input id="cBiz" name="business" autocomplete="organization"><label for="cNeed">What do you need?</label><select id="cNeed" name="need"><option>A free 45-minute workflow audit</option><option>Front desk plan</option><option>Shop brain plan</option><option>Shop operator plan</option><option>A custom AI agent</option><option>Not sure yet, help me map it</option></select><label for="cMsg">Anything else?</label><textarea id="cMsg" name="message" rows="4"></textarea><input class="hp" id="cSite" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn pri" id="send" type="submit" style="width:100%;margin-top:1.4rem">Send message</button><p id="mailNote" role="status" style="margin-top:.9rem"></p><p class="note">We use this only to reply to you. <a href="privacy/">Privacy policy</a></p></form></div></section></div>
 </main>
 <footer><div class="wrap foot"><div><a class="full" href="#logo" role="img" aria-label="LI Nexus AI, Connect. Automate. Scale. Open the 3D logo" style="display:block"></a></div>
 <nav aria-label="Explore"><h3>Explore</h3><a href="#home">Home</a><a href="#brain">AI brain</a><a href="#system">How it works</a><a href="#modules">Modules</a><a href="#vsl">Video</a><a href="#logo">3D logo</a></nav>
+<nav aria-label="Who we help"><h3>Who we help</h3><a href="hvac/">HVAC companies</a><a href="plumbing/">Plumbing companies</a><a href="ai-brain/">What is an AI brain?</a><a href="privacy/">Privacy policy</a><a href="terms/">Terms</a></nav>
 <nav aria-label="Get started"><h3>Get started</h3><a href="#offer">Plans</a><a href="#audit">Free audit</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a data-cal>Book a call</a><a href="https://www.linkedin.com/company/li-nexus-ai/" target="_blank" rel="noopener">LinkedIn</a></nav></div>
 <div class="wrap note" style="margin-top:2.4rem">© 2026 LI Nexus AI, Atlanta metro, Georgia. Statistics: Invoca 2024, Jobber 2026.</div></footer>
 
-<script src="assets/three.js"></script><script src="assets/scenes.js"></script><script src="assets/stage.js"></script><script src="assets/site.js?v=2"></script>
+<script src="assets/scenes.js?v=3"></script><script src="assets/stage.js?v=3"></script><script src="assets/common.js?v=3"></script><script src="assets/site.js?v=3"></script>
 </body></html>
