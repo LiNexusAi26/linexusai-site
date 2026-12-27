@@ -104,7 +104,7 @@ $("#faqs").innerHTML=[
 ["What kind of businesses is this for?","Owner-operated local service businesses, like HVAC, plumbing and other trades, salons and clinics, where a ringing phone is revenue and the owner can’t always answer it."],
 ["What do I need to have ready?","A price book or SOPs in some form. A binder, a Google Doc, or what’s already in Housecall Pro or Jobber all work."],
 ["How fast can it go live?","The front desk goes live within 14 days of signing, or your setup fee is refunded. That includes your own test calls before launch."],
-["What does it cost?","It depends on the plan and what your shop needs. We go over it on a 15-minute call, before anything starts."],
+["What does it cost?","The Front desk founding offer is $497 for setup, the first month free, then $149 a month, locked in. The bigger plans depend on what your shop needs, and we go over that on a 15-minute call before anything starts."],
 ["Will my customers know it’s an AI?","Yes. It says so at the start of the call, along with a notice that calls may be recorded. We tune how it sounds with you before launch."],
 ["What about emergencies?","Gas leaks, carbon monoxide, flooding and anything unsafe go straight to a person or to 911 guidance. They never get an AI answer."],
 ["Is my data shared with other shops?","No. Your documents sit in their own locked space. If you cancel, you get your data back and our copy is deleted within 30 days."],
@@ -153,8 +153,8 @@ const watch=new IntersectionObserver(e=>{if(!gate){vis=e[0].isIntersecting;wake(
 function boot3D(){if(!window.THREE){if(boot3D.t||!window.NX_THREE)return fail();boot3D.t=1;const s=document.createElement("script");s.src=NX_THREE;s.onload=boot3D;s.onerror=fail;document.head.append(s);return}try{st=NexusStage(gl,{geo:GEO,tex:TEX,lite:innerWidth<700,onload:()=>{born=performance.now();wake();$$('.hold').forEach(x=>{x.style.opacity=0;setTimeout(()=>x.remove(),500)})}});window.nexusStage=st;if(!gate){host=hero;st.mount(hero)}}catch(e){st=null;fail()}}
 
 /* pages: every link is a real address, sections open inside their page */
-const SEC={film:"vsl",people:"home",trades:"home",founder:"home",leak:"home",days:"home",ask:"brain",uses:"brain",build:"brain",safety:"brain",audit:"brain",demo:"system",numbers:"system"};
-const need=e=>{const a=e.target.closest("[data-need],[data-msg]");if(!a)return;if(a.dataset.need){$("#cNeed").value=a.dataset.need;if(/^I’d like to add this module/.test($("#cMsg").value))$("#cMsg").value=""}if(a.dataset.msg){$("#cNeed").value="Not sure yet, help me map it";$("#cMsg").value=a.dataset.msg}};
+const SEC={film:"vsl",founding:"offer",people:"home",trades:"home",founder:"home",leak:"home",days:"home",ask:"brain",uses:"brain",build:"brain",safety:"brain",audit:"brain",demo:"system",numbers:"system"};
+const need=e=>{const a=e.target.closest("[data-need],[data-msg]");if(!a)return;if(a.dataset.need){if("founding" in a.dataset&&!$("#cMsg").value)setTimeout(()=>{$("#cMsg").value="I’d like the Front desk founding offer."},0);$("#cNeed").value=a.dataset.need;if(/^I’d like to add this module/.test($("#cMsg").value))$("#cMsg").value=""}if(a.dataset.msg){$("#cNeed").value="Not sure yet, help me map it";$("#cMsg").value=a.dataset.msg}};
 document.addEventListener("click",need);
 $$("[data-mod]").forEach(b=>b.addEventListener("click",()=>{mod(b.dataset.mod);if(b.tagName==="BUTTON")location.hash="#modules"}));
 function route(){let h=location.hash.slice(1)||"home";window.nxView&&nxView(h);if(h==="logo"){if(!gate)openGate();return}const pg=SEC[h]||($(`[data-page="${CSS.escape(h)}"]`)?h:"home");
