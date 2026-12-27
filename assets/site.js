@@ -115,7 +115,7 @@ $("#faqs").innerHTML=[
 const form=$("#form");
 form.onsubmit=async e=>{e.preventDefault();const note=$("#mailNote"),btn=$("#send"),d=Object.fromEntries(new FormData(form));if(d._honey)return;
   btn.disabled=true;btn.textContent="Sending";note.textContent="";let ok=false;
-  try{const r=await fetch("https://formsubmit.co/ajax/hello@linexusai.tech",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...d,_subject:"Website lead: "+(d.business||d.name),_template:"table",_captcha:"false"})});const x=await r.json();ok=r.ok&&String(x.success)==="true"}catch(_){}
+  try{const r=await fetch("https://formsubmit.co/ajax/hello@linexusai.tech",{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(45000):undefined,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...d,_subject:"Website lead: "+(d.business||d.name),_template:"table",_captcha:"false"})});const x=await r.json();ok=r.ok&&String(x.success)==="true"}catch(_){}
   btn.disabled=false;btn.textContent="Send message";
   if(ok){window.nxTrack&&nxTrack("form-sent");form.innerHTML='<h3>Message sent</h3><p style="margin:.6rem 0 1.4rem">Thanks. We’ll reply by email. If you’d rather pick a time now, book a 15-minute look.</p><a class="btn pri" target="_blank" rel="noopener" href="'+CAL+'">Book a 15-minute look</a>'}
   else{const s="mailto:hello@linexusai.tech?subject="+encodeURIComponent("Website inquiry")+"&body="+encodeURIComponent(Object.entries(d).filter(([k,v])=>v&&k[0]!=="_").map(([k,v])=>k+": "+v).join("\n"));note.innerHTML='That didn’t send. Your message is still here. <a href="'+s.replace(/"/g,"&quot;").replace(/'/g,"%27")+'">Send it by email instead</a> or write to hello@linexusai.tech.'}};
