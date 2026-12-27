@@ -128,7 +128,7 @@ vid.addEventListener("timeupdate",()=>{const k=CH.filter(c=>c[0]<=vid.currentTim
 
 /* 3D logo */
 const intro=$("#intro"),gl=$("#gl"),hero=$("#heroStage");let st=null,host=gl,raf=0,gate=true,born=0,vx=0,ry=.0,rx=0,drag=0,px,py,vis=true,slow=0,last=0;
-function fail(){gl.innerHTML='<div class="fall"></div>';hero.innerHTML='<div class="fall" style="background-position:center"></div>'}
+function fail(){gl.innerHTML='<div class="fall"></div>';hero.innerHTML='<div class="fall" style="background-position:center;background-size:contain"></div>'}
 function pose(t){const w=host.clientWidth,h=host.clientHeight,tall=w<h;if(host===gl){Object.assign(st,{wide:9.7,tall:5,y:tall?.2:.27,zoom:tall?1:.8,world:1})}else Object.assign(st,{wide:7.4,tall:5.2,y:0,zoom:tall?.95:.98,world:.8});
   if(!drag){ry+=vx;vx*=.95;if(Math.abs(vx)<.004){const T=Math.PI*2,near=Math.round(ry/T)*T;ry+=(near-ry)*.025}rx+=(0-rx)*.04}
   st.ry=ry+Math.sin(t*.55)*.3;st.rx=rx+Math.sin(t*.4)*.07}

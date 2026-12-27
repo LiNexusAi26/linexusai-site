@@ -40,7 +40,7 @@ section{padding:clamp(3.6rem,8vw,6.5rem) 0;position:relative}
 .gate .row{margin:0;justify-content:center;pointer-events:auto}
 .gate p{margin-top:14px;font-size:.92rem;color:var(--mute)}
 #skip{position:absolute;z-index:3;right:16px;top:max(14px,env(safe-area-inset-top))}
-.fall{position:absolute;inset:0;background:var(--full) center 30%/min(96vw,900px) no-repeat}
+.fall{position:absolute;inset:0;background:var(--mark) center 34%/min(94vw,720px,96vh) no-repeat}
 /* nav */
 header{position:sticky;top:0;z-index:90;background:rgba(0,3,12,.94);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:1rem;max-width:1320px;margin:0 auto;padding:.5rem 20px}
