@@ -145,7 +145,7 @@ let sr=0;function onScroll(){sr=0;const H=innerHeight,w=wall.getBoundingClientRe
 addEventListener("scroll",()=>{sr=sr||requestAnimationFrame(onScroll)},{passive:true});
 
 /* pages: every link is a real address, sections open inside their page */
-const SEC={film:"vsl",founding:"offer",trades:"home",founder:"home",numbers:"home",demo:"home",inside:"home",logo:"home",days:"home",people:"home",leak:"home",ask:"brain",uses:"brain",build:"brain",safety:"brain",audit:"brain"};
+const SEC={hear:"home",proof:"home",film:"vsl",founding:"offer",trades:"home",founder:"home",numbers:"home",demo:"home",inside:"home",logo:"home",days:"home",people:"home",leak:"home",ask:"brain",uses:"brain",build:"brain",safety:"brain",audit:"brain"};
 const need=e=>{const a=e.target.closest("[data-need],[data-msg]");if(!a)return;if(a.dataset.need){if("founding" in a.dataset&&!$("#cMsg").value)setTimeout(()=>{$("#cMsg").value="I’d like the Front desk founding offer."},0);$("#cNeed").value=a.dataset.need;if(/^I’d like to add this module/.test($("#cMsg").value))$("#cMsg").value=""}if(a.dataset.msg){$("#cNeed").value="Not sure yet, help me map it";$("#cMsg").value=a.dataset.msg}};
 document.addEventListener("click",need);
 $$("[data-mod]").forEach(b=>b.addEventListener("click",()=>{mod(b.dataset.mod);if(b.tagName==="BUTTON")location.hash="#modules"}));
