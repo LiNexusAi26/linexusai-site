@@ -114,11 +114,11 @@ form.onsubmit=async e=>{e.preventDefault();const note=$("#mailNote"),btn=$("#sen
 
 /* video */
 const vid=$("#vid");let ready=0;
-function loadVid(){if(ready)return;ready=1;vid.src="assets/vsl.mp4"}
-const CH=[[0,"The AC quits at night"],[2.9,"The owner can’t answer"],[6,"Meet the AI brain"],[12.4,"It books the job"],[17.5,"A tech asks a question"],[20.1,"Follow-up and reviews"],[25.4,"Live in 14 days"],[27.9,"Book your look"]];
+function loadVid(){if(ready)return;ready=1;vid.src="assets/promo.mp4"}
+const CH=[[0,"The AC quits at night"],[4.8,"The owner is asleep"],[8.4,"Nexus picks up"],[10.2,"It gives the price"],[15.2,"It books the job"],[17.4,"A person gets the emergency"],[21,"More than one trade"],[25.2,"Booked by morning"]];
 $("#chaps").innerHTML=CH.map((c,i)=>`<button type="button" data-ch="${i}"><b>0:${String(Math.round(c[0])).padStart(2,"0")}</b>${c[1]}</button>`).join("");
-function start(t){loadVid();if(!$("#play").hidden)window.nxTrack&&nxTrack("video-play");$("#play").hidden=true;vid.hidden=false;const go=()=>{if(t!=null)vid.currentTime=t+.05;const p=vid.play();p&&p.catch(()=>{})};if(vid.readyState>0)go();else{vid.addEventListener("loadedmetadata",go,{once:true});const p=vid.play();p&&p.catch(()=>{})}}
-$("#play").onclick=()=>start(null);$$("[data-ch]").forEach(b=>b.onclick=()=>{start(CH[b.dataset.ch][0]);$("#vid").scrollIntoView({behavior:calm?"auto":"smooth",block:"center"})});
+function start(t){$$("#film video,video.wide").forEach(v=>v.pause());loadVid();if(!$("#play").hidden)window.nxTrack&&nxTrack("video-play");$("#play").hidden=true;vid.hidden=false;const go=()=>{if(t!=null)vid.currentTime=t+.05;const p=vid.play();p&&p.catch(()=>{})};if(vid.readyState>0)go();else{vid.addEventListener("loadedmetadata",go,{once:true});const p=vid.play();p&&p.catch(()=>{})}}
+$("#play").onclick=()=>start(null);$$("[data-ch]").forEach(b=>b.onclick=()=>{start(CH[b.dataset.ch][0]);innerWidth<900&&$("#vid").scrollIntoView({behavior:calm?"auto":"smooth",block:"center"})});
 vid.addEventListener("timeupdate",()=>{const k=CH.filter(c=>c[0]<=vid.currentTime+.01).length-1;$$("[data-ch]").forEach((b,i)=>b.classList.toggle("on",i===k))});
 
 /* 3D logo in the closing section. three.js loads only when that section is close. */
@@ -151,7 +151,7 @@ document.addEventListener("click",need);
 $$("[data-mod]").forEach(b=>b.addEventListener("click",()=>{mod(b.dataset.mod);if(b.tagName==="BUTTON")location.hash="#modules"}));
 function route(){let h=location.hash.slice(1)||"home";window.nxView&&nxView(h);const pg=SEC[h]||($(`[data-page="${CSS.escape(h)}"]`)?h:"home");
   $$(".page").forEach(p=>p.classList.toggle("on",p.dataset.page===pg));$$("#links a:not(.btn)").forEach(a=>{const on=a.hash==="#"+pg;a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
-  $("#links").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded",false);if(pg!=="vsl"&&!vid.paused)vid.pause();if(pg==="vsl")setTimeout(loadVid,60);
+  $("#links").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded",false);if(pg!=="vsl")$$("video").forEach(v=>v.pause());if(pg==="vsl")setTimeout(loadVid,60);
   sizeFlows();const s=SEC[h]&&document.getElementById({people:"trades",leak:"numbers"}[h]||h);scrollTo({top:0,behavior:"instant"});if(s)requestAnimationFrame(()=>s.scrollIntoView({behavior:"instant"}));if(st){st.resize();wake()}onScroll()}
 addEventListener("hashchange",route);
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();route()}});

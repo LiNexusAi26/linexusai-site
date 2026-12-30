@@ -235,3 +235,9 @@ footer{background:#000206;color:#f4f7ff;border-top:1px solid #1b2440;padding:4re
 .proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.proof>div{background:var(--sub);border-radius:26px;padding:clamp(1.5rem,2.6vw,2.2rem);display:flex;flex-direction:column}
 .proof b{font-weight:600;font-size:clamp(2.8rem,5vw,4.2rem);letter-spacing:-.05em;line-height:1;color:var(--cobalt);margin-bottom:clamp(1.6rem,4vw,3.4rem)}.proof p{color:var(--mute);margin:.6rem 0 1.4rem}.proof a{margin-top:auto;font-weight:600;padding:.5rem 0}
 @media(max-width:860px){.proof{grid-template-columns:minmax(0,1fr)}}
+
+/* video page: tall main video beside its chapters */
+.promo{display:grid;grid-template-columns:1.25fr minmax(0,400px);grid-template-rows:auto 1fr;gap:1.6rem clamp(2rem,7vw,6.5rem);align-items:start}.promo .head{margin:0;align-self:end}.promo .more{grid-column:1}
+.promo .vsl{grid-column:2;grid-row:1/3;aspect-ratio:9/16;border-radius:34px;box-shadow:0 0 0 1px #2b3860,0 40px 120px -20px rgba(11,69,255,.55)}.promo #play{background:url(promo-poster.jpg) center/cover}.promo #play span{width:104px}
+.promo .chaps{grid-template-columns:repeat(2,minmax(0,1fr))}video.wide{width:100%;height:auto;border-radius:26px}
+@media(max-width:899px){.promo{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.promo .head,.promo .vsl,.promo .more{grid-column:1;grid-row:auto}.promo .vsl{width:min(100%,400px);margin:0 auto;border-radius:30px}}
