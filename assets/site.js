@@ -61,7 +61,7 @@ mod("voice");$$("[data-tab]").forEach(b=>b.onclick=()=>{mod(b.dataset.tab);if(in
 /* pipeline */
 const P=[["Contact","A call, text or chat is answered in seconds, day or night.",[["me","Anyone there? My AC is out."],["ai","I’m here. Let’s get you taken care of."]]],["Qualify","The AI asks about service, location, urgency and budget.",[["ai","Is it blowing warm air, or not turning on?"],["me","Warm air. ZIP is 30087."]]],["Book","The appointment lands on your calendar with every detail attached.",[["ai","Tomorrow 8 to 10, or 1 to 3?"],["ev","Booked for 8 to 10"]]],["Follow up","Reminders, confirmations and no-show recovery run themselves.",[["ai","Reminder: Luis arrives between 8 and 10 tomorrow."],["me","Thanks, see him then."]]],["Grow","Review requests go out after the job. Quiet customers get a nudge on schedule.",[["ai","How did we do today?"],["ev","New review"]]]];
 $("#pipe").innerHTML=P.map((p,i)=>`<button type="button" role="tab" data-p="${i}">${p[0]}</button>`).join("");
-const step=i=>{$$("[data-p]").forEach((b,k)=>b.setAttribute("aria-selected",k===i));$("#pipeOut").innerHTML=`<div><h3 style="font-size:1.6rem">${P[i][0]}</h3><p>${P[i][1]}</p></div><div class="mini" style="padding:0">${msgs(P[i][2])}</div>`};
+const step=i=>{$$("[data-p]").forEach((b,k)=>b.setAttribute("aria-selected",k===i));$("#pipeOut").innerHTML=`<div><h3 aria-level="2" style="font-size:1.6rem">${P[i][0]}</h3><p>${P[i][1]}</p></div><div class="mini" style="padding:0">${msgs(P[i][2])}</div>`};
 step(0);$$("[data-p]").forEach(b=>b.onclick=()=>step(+b.dataset.p));
 
 /* demo chat */
@@ -109,7 +109,7 @@ form.onsubmit=async e=>{e.preventDefault();const note=$("#mailNote"),btn=$("#sen
     const r=await go("https://api.web3forms.com/submit",{...lead,access_key:W3_KEY,subject:subj,from_name:"linexusai.tech"});const x=await r.json();ok=r.ok&&String(x.success)==="true";if(!ok)why="status "+r.status+", "+String(x.message||"").slice(0,90)}catch(err){why=err.name}
   if(!ok)why+=", "+Math.round((Date.now()-t0)/1000)+"s";
   btn.disabled=false;btn.textContent="Send message";
-  if(ok){window.nxTrack&&nxTrack("form-sent");form.innerHTML='<h3>Message sent</h3><p style="margin:.6rem 0 1.4rem">Thanks. We’ll reply by email. If you’d rather pick a time now, book a 15-minute look.</p><a class="btn pri" target="_blank" rel="noopener" href="'+CAL+'">Book a 15-minute look</a>';form.tabIndex=-1;form.focus({preventScroll:true});form.scrollIntoView({block:"center",behavior:"instant"})}
+  if(ok){window.nxTrack&&nxTrack("form-sent");form.innerHTML='<h3 aria-level="2">Message sent</h3><p style="margin:.6rem 0 1.4rem">Thanks. We’ll reply by email. If you’d rather pick a time now, book a 15-minute look.</p><a class="btn pri" target="_blank" rel="noopener" href="'+CAL+'">Book a 15-minute look</a>';form.tabIndex=-1;form.focus({preventScroll:true});form.scrollIntoView({block:"center",behavior:"instant"})}
   else{const s="mailto:hello@linexusai.tech?subject="+encodeURIComponent("Website inquiry")+"&body="+encodeURIComponent(Object.entries(d).filter(([k,v])=>v&&k[0]!=="_").map(([k,v])=>k+": "+v).join("\n"));note.innerHTML=(why.startsWith('TimeoutError')?'We couldn’t confirm that one went through. To be sure it reaches us, ':'That didn’t send. Your message is still here. To reach us now, ')+'<a href="'+s.replace(/"/g,"&quot;").replace(/'/g,"%27")+'">send it by email</a> or write to hello@linexusai.tech. <span class="note"></span>';note.lastElementChild.textContent="Error: "+why}};
 
 /* video */
