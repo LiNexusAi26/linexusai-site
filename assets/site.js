@@ -7,27 +7,15 @@ $("#defs").innerHTML=NX.DEFS;
 const ic=(d,c)=>`<svg class="${c||"ic"}" viewBox="0 0 48 48" aria-hidden="true">${d}</svg>`;
 const I={voice:'<path d="M14 6h8l4 10-6 4c2 5 5 8 10 10l4-6 10 4v8c0 3-2 5-5 5C21 40 7 26 7 11c0-3 3-5 7-5z"/>',textback:'<path d="M6 9h36v24H22l-10 8v-8H6z"/><path d="M15 18h18M15 25h11"/>',speed:'<path d="M27 4L10 27h13l-3 17 18-25H25z"/>',qualify:'<path d="M5 7h38L29 24v14l-10 5V24z"/>',crm:'<path d="M6 8h10v32H6zM19 8h10v22H19zM32 8h10v14H32z"/>',chat:'<path d="M5 8h38v28H5zM5 16h38"/><path d="M14 26h12M32 23l6 6M38 23l-6 6"/>',reviews:'<path d="M24 5l6 13 14 1-11 9 4 15-13-8-13 8 4-15-11-9 14-1z"/>',reactivation:'<path d="M41 24a17 17 0 1 1-5-12M37 4v9h-9"/>',custom:'<path d="M24 4l17 10v20L24 44 7 34V14z"/><path d="M24 16v16M16 24h16"/>',doc:'<path d="M10 5h19l9 9v29H10z"/><path d="M17 22h14M17 29h14M17 36h9"/>',tag:'<path d="M6 6h18l18 18-18 18L6 24z"/><path d="M15 15h.5"/>',tech:'<path d="M31 6a11 11 0 0 0-11 14L6 34l8 8 14-14A11 11 0 0 0 42 17l-7 5-7-3-1-7z"/>',cal:'<path d="M6 10h36v32H6zM6 20h36M15 5v9M33 5v9"/><path d="M17 31l5 5 9-10"/>',lock:'<path d="M9 21h30v22H9zM15 21v-7a9 9 0 0 1 18 0v7"/><path d="M24 29v6"/>',no:'<path d="M24 5a19 19 0 1 0 0 38 19 19 0 0 0 0-38zM11 11l26 26"/>',door:'<path d="M20 6H8v36h12M18 24h24M33 15l9 9-9 9"/>',person:'<path d="M24 6a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8 43c0-10 7-15 16-15s16 5 16 15"/>',mic:'<path d="M18 5h12v22H18zM11 22c0 8 5 13 13 13s13-5 13-13M24 35v8"/>'};
 
-/* people */
-const ST=[
- {a:t=>NX.scHome(t),b:t=>NX.scHome(t,{ok:1}),h:"The homeowner",p:"Her AC quit at 9:40 pm. Your line rings out, so she dials the next company on the list.",q:"The AI picks up in seconds, answers her questions and books the first opening. She stops shopping around.",l:["#demo","Try that conversation"]},
- {a:t=>NX.scBusy(t),b:t=>NX.scOwner(t),h:"The owner",p:"Both hands are inside a unit. The phone buzzes on the toolbox, and he returns calls after dinner.",q:"Calls were answered and jobs booked while he worked. At night he reads one short report.",l:["#numbers","See what missed calls cost"]},
- {a:t=>NX.scTech(t,{mood:-.8}),b:t=>NX.scTech(t,{mood:1}),h:"The tech",p:"He needs to know what was installed here last time. He calls the office, and the office calls you.",q:"He asks the shop brain and gets the unit, the date and the filter size from your job records.",l:["#ask","Ask the demo brain"]}];
-$("#stories").innerHTML=ST.map((s,i)=>`<div class="story"><div class="pic cut"><svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${s.h}, illustrated"><g></g></svg></div><div><h2>${s.h}</h2><div class="sw" role="group" aria-label="${s.h}"><button type="button" aria-pressed="true" data-s="${i}" data-v="0">Without us</button><button type="button" aria-pressed="false" data-s="${i}" data-v="1">With Nexus</button></div><p class="t">${s.p}</p><div class="row" style="margin-top:1rem"><a class="btn" href="${s.l[0]}">${s.l[1]}</a></div></div></div>`).join("");
-const pics=$$(".story").map((e,i)=>({e,g:e.querySelector("g"),v:0,on:0,i}));
-const drawPic=(p,t)=>{p.g.innerHTML=ST[p.i][p.v?"b":"a"](t)};
-pics.forEach(p=>drawPic(p,1.5));
-const seen=new IntersectionObserver(es=>es.forEach(e=>{const p=pics.find(p=>p.e===e.target);p.on=e.isIntersecting}));
-pics.forEach(p=>seen.observe(p.e));
-$$("[data-s]").forEach(b=>b.onclick=()=>{const p=pics[b.dataset.s];p.v=+b.dataset.v;p.e.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x===b));p.e.querySelector(".t").textContent=p.v?ST[p.i].q:ST[p.i].p;drawPic(p,1.5)});
 $("#phones").innerHTML=Array.from({length:100},(_,i)=>`<i class="${[2,5,9,11,16,18,23,27,30,34,37,41,46,48,52,57,60,63,66,71,74,79,83,86,90,94,97].includes(i)?"x":""}"></i>`).join("");
 
 /* brain diagram: wide on desktop, stacked on phones */
 const IN=[["Price book","what jobs cost","tag"],["SOPs","how you do it","doc"],["Job records","what you did, where","cal"],["FAQ and policies","warranty, area, hours","lock"]],OUT=[["Phone","callers","voice"],["Text","customers","textback"],["Website chat","visitors","chat"],["Staff line","your techs","tech"]];
 const flows=[];
 function flow(el,hot){
-  const small=el.closest(".wrap").clientWidth<700,W=small?390:1200,H=small?700:520;el.setAttribute("viewBox",`0 0 ${W} ${H}`);el.setAttribute("role","img");el.setAttribute("aria-label","Documents flow into the AI brain and answers flow out to phone, text, chat and staff");
+  const small=(el.closest(".wrap").clientWidth||innerWidth)<700,W=small?390:1200,H=small?700:520;el.setAttribute("viewBox",`0 0 ${W} ${H}`);el.setAttribute("role","img");el.setAttribute("aria-label","Documents flow into the AI brain and answers flow out to phone, text, chat and staff");
   let o="",paths=[];const cx=W/2,cy=small?350:260;
-  const box=(q,x,y,w,h,out,dim)=>`<path transform="translate(${x},${y})" d="M12,0H${w}V${h-12}L${w-12},${h}H0V12Z" fill="#010510"/><g class="n ${dim?"dim":""}" transform="translate(${x},${y})"><path d="M12,0H${w}V${h-12}L${w-12},${h}H0V12Z" fill="${out?"#0650d8":"#0a2047"}"/><svg x="12" y="${h/2-14}" width="28" height="28" viewBox="0 0 48 48" class="ic" ${out?'style="stroke:#fff"':""}>${I[q[2]]}</svg><text x="50" y="${h/2-3}" font-size="${small?15:20}">${q[0]}</text><text class="s" x="50" y="${h/2+(small?15:19)}" font-size="${small?13:15.5}" ${out?'style="fill:#d6e8ff"':""}>${q[1]}</text></g>`;
+  const box=(q,x,y,w,h,out,dim)=>`<path transform="translate(${x},${y})" d="M16,0H${w-16}a16,16 0 0 1 16,16V${h-16}a16,16 0 0 1 -16,16H16a16,16 0 0 1 -16,-16V16a16,16 0 0 1 16,-16Z" fill="#0b1122"/><g class="n ${dim?"dim":""}" transform="translate(${x},${y})"><path d="M16,0H${w-16}a16,16 0 0 1 16,16V${h-16}a16,16 0 0 1 -16,16H16a16,16 0 0 1 -16,-16V16a16,16 0 0 1 16,-16Z" fill="${out?"#0b45ff":"#1a2646"}"/><svg x="12" y="${h/2-14}" width="28" height="28" viewBox="0 0 48 48" class="ic" ${out?'style="stroke:#fff"':""}>${I[q[2]]}</svg><text x="50" y="${h/2-3}" font-size="${small?15:20}">${q[0]}</text><text class="s" x="50" y="${h/2+(small?15:19)}" font-size="${small?13:15.5}" ${out?'style="fill:#d6e8ff"':""}>${q[1]}</text></g>`;
   const one=(q,i,out)=>{const on=!hot||(out?hot.o:hot.i).includes(i),lit=hot&&on;let x,y,w,h,d;
     if(small){w=184;h=62;x=i%2?W-w-2:2;y=out?(560+(i>>1)*72):(2+(i>>1)*72);d=out?`M${cx},${cy+70}C${cx},${cy+140} ${x+w/2},${y-60} ${x+w/2},${y}`:`M${x+w/2},${y+h}C${x+w/2},${y+h+60} ${cx},${cy-140} ${cx},${cy-70}`}
     else{w=250;h=88;x=out?W-w-4:4;y=22+i*130;d=out?`M${cx+95},${cy}C${cx+230},${cy} ${x-120},${y+h/2} ${x},${y+h/2}`:`M${x+w},${y+h/2}C${x+w+120},${y+h/2} ${cx-230},${cy} ${cx-95},${cy}`}
@@ -94,10 +82,10 @@ say("ai",hello);opts(SC.start[1]);
 
 /* calculator */
 const usd=n=>"$"+Math.round(n).toLocaleString("en-US");
-const calc=()=>{const c=Math.max(0,+$("#calcCalls").value||0),v=Math.max(0,+$("#calcValue").value||0),m=+$("#calcMissed").value,x=c*52/12*m/100*v;$("#calcMissedVal").textContent=m+"%";$("#calcOut").textContent=usd(x);$("#calcDetail").textContent="in possible job value a month, or up to "+usd(x*12)+" a year"};
+const calc=()=>{const c=Math.max(0,+$("#calcCalls").value||0),v=Math.max(0,+$("#calcValue").value||0),m=+$("#calcMissed").value,x=c*52/12*m/100*v;$("#calcMissedVal").textContent=m+"%";$("#oCalls").textContent=c;$("#oValue").textContent=usd(v);["calcCalls","calcValue","calcMissed"].forEach(i=>{const e=$("#"+i);e.style.setProperty("--v",(e.value-e.min)/(e.max-e.min)*100+"%")});$("#calcOut").textContent=usd(x);$("#calcDetail").textContent="or up to "+usd(x*12)+" a year"};
 ["calcCalls","calcValue","calcMissed"].forEach(i=>$("#"+i).addEventListener("input",calc));calc();
 
-$("#faqs").innerHTML=[
+const FAQ=[
 ["Is this just an AI receptionist?","No. The receptionist is one of nine modules. They all share one AI brain and one customer record, and most clients start at the phone and expand."],
 ["What is the AI brain?","It’s an assistant trained only on your shop’s material: price book, SOPs, FAQ, manuals and job records. It uses them to answer customers on the phone, by text and in chat, and to answer your techs in the field."],
 ["What if it doesn’t know the answer?","It says it will check and hands off to a person with the full conversation. It’s set up to answer from your documents, not to guess."],
@@ -109,7 +97,7 @@ $("#faqs").innerHTML=[
 ["What about emergencies?","Gas leaks, carbon monoxide, flooding and anything unsafe go straight to a person or to 911 guidance. They never get an AI answer."],
 ["Is my data shared with other shops?","No. Your documents sit in their own locked space. If you cancel, you get your data back and our copy is deleted within 30 days."],
 ["Do I have to change my phone number or tools?","No. It connects around the number, calendar and pipeline you already use. If something should change, we map it with you first."]
-].map((f,i)=>`<details ${i?"":"open"}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+];const qa=(l,o)=>l.map((f,i)=>`<details ${i===o?"open":""}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");$("#faqs").innerHTML=qa(FAQ,0);$("#faqTop").innerHTML=qa([5,6,7,2,8].map(i=>FAQ[i]),0);
 
 /* contact: posts to Web3Forms, which emails us. Nothing is shown as sent unless the service confirms it. */
 /* Web3Forms access key: public by design, it can only send to our inbox. */
@@ -133,43 +121,42 @@ function start(t){loadVid();if(!$("#play").hidden)window.nxTrack&&nxTrack("video
 $("#play").onclick=()=>start(null);$$("[data-ch]").forEach(b=>b.onclick=()=>{start(CH[b.dataset.ch][0]);$("#vid").scrollIntoView({behavior:calm?"auto":"smooth",block:"center"})});
 vid.addEventListener("timeupdate",()=>{const k=CH.filter(c=>c[0]<=vid.currentTime+.01).length-1;$$("[data-ch]").forEach((b,i)=>b.classList.toggle("on",i===k))});
 
-/* 3D logo */
-const intro=$("#intro"),gl=$("#gl"),hero=$("#heroStage");let st=null,host=gl,raf=0,gate=true,born=0,vx=0,ry=.0,rx=0,drag=0,px,py,vis=true,slow=0,last=0;
-function fail(){$$('.hold').forEach(x=>x.remove());gl.innerHTML='<div class="fall"></div>';hero.innerHTML='<div class="fall" style="background-position:center;background-size:contain"></div>'}
-function pose(t){const w=host.clientWidth,h=host.clientHeight,tall=w<h;if(host===gl){Object.assign(st,{wide:9.7,tall:5,y:tall?.2:.27,zoom:tall?1:.8,world:1})}else Object.assign(st,{wide:7.4,tall:5.2,y:0,zoom:tall?.95:.98,world:.8});
+/* 3D logo in the closing section. three.js loads only when that section is close. */
+const hero=$("#heroStage");let st=null,raf=0,born=0,vx=0,ry=0,rx=0,drag=0,px,py,vis=false,slow=0,last=0;
+hero.innerHTML='<div class="fall"></div>';
+function pose(t){const tall=hero.clientWidth<hero.clientHeight;Object.assign(st,{wide:7.4,tall:5.2,y:0,zoom:tall?.95:.98,world:.8});
   if(!drag){ry+=vx;vx*=.95;if(Math.abs(vx)<.004){const T=Math.PI*2,near=Math.round(ry/T)*T;ry+=(near-ry)*.025}rx+=(0-rx)*.04}
   st.ry=ry+Math.sin(t*.55)*.3;st.rx=rx+Math.sin(t*.4)*.07}
-function tick(n){raf=0;if(!st||!vis)return;const t=(n-born)/1000;st.asm=calm?1:Math.min(1,t/2.3);if(gate&&leaving)st.dolly=Math.min(.86,(n-leaving)/800);else st.dolly=0;pose(t);
+function tick(n){raf=0;if(!st||!vis)return;const t=(n-born)/1000;st.asm=calm?1:Math.min(1,t/2.3);st.dolly=0;pose(t);
   const dt=n-last;last=n;if(t>3&&dt<400){slow=slow*.95+dt*.05;if(slow>34&&!st.low){st.low=1;st.setRatio(1)}}
   st.render(t);if(!calm)raf=requestAnimationFrame(tick)}
 const wake=()=>{if(st&&!raf&&vis){last=performance.now();raf=requestAnimationFrame(tick)}};
-let leaving=0;
-function leave(h){if(!gate||leaving)return;leaving=performance.now();wake();setTimeout(()=>intro.classList.add("gone"),calm?0:420);setTimeout(()=>{gate=false;leaving=0;intro.style.display="none";document.body.classList.remove("locked");if(st){host=hero;st.mount(hero);wake()}if(h)location.hash=h;route()},calm?20:1050)}
-function openGate(){gate=true;leaving=0;intro.style.display="";intro.classList.remove("gone");document.body.classList.add("locked");if(st){host=gl;st.mount(gl);born=performance.now();ry=0;vis=true;wake()}}
-$("#enter").onclick=$("#skip").onclick=()=>leave(location.hash==="#logo"?"#home":"");$("#gateVid").onclick=e=>{e.preventDefault();leave("#vsl")};
-addEventListener("keydown",e=>{if(gate&&e.key==="Escape")leave(location.hash==="#logo"?"#home":"")});
-[gl,hero].forEach(el=>{el.addEventListener("pointerdown",e=>{drag=1;px=e.clientX;py=e.clientY;try{el.setPointerCapture(e.pointerId)}catch(_){}});el.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;ry+=dx*.009;vx=dx*.009;rx=Math.max(-.7,Math.min(.7,rx+dy*.006));if(calm)wake()});["pointerup","pointercancel"].forEach(k=>el.addEventListener(k,()=>drag=0))});
-const watch=new IntersectionObserver(e=>{if(!gate){vis=e[0].isIntersecting;wake()}});watch.observe(hero);
-function boot3D(){if(!window.THREE){if(boot3D.t||!window.NX_THREE)return fail();boot3D.t=1;const s=document.createElement("script");s.src=NX_THREE;s.onload=boot3D;s.onerror=fail;document.head.append(s);return}try{st=NexusStage(gl,{geo:GEO,tex:TEX,lite:innerWidth<700,onload:()=>{born=performance.now();wake();$$('.hold').forEach(x=>{x.style.opacity=0;setTimeout(()=>x.remove(),500)})}});window.nexusStage=st;if(!gate){host=hero;st.mount(hero)}}catch(e){st=null;fail()}}
+hero.addEventListener("pointerdown",e=>{drag=1;px=e.clientX;py=e.clientY;try{hero.setPointerCapture(e.pointerId)}catch(_){}});
+hero.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;ry+=dx*.009;vx=dx*.009;rx=Math.max(-.7,Math.min(.7,rx+dy*.006));if(calm)wake()});
+["pointerup","pointercancel"].forEach(k=>hero.addEventListener(k,()=>drag=0));
+function boot3D(){if(boot3D.on)return;boot3D.on=1;const s=document.createElement("script");s.src=NX_THREE;s.onload=()=>{try{const f=hero.querySelector(".fall");st=NexusStage(hero,{geo:GEO,tex:TEX,lite:innerWidth<700,onload:()=>{born=performance.now();wake();if(f){f.style.opacity=0;setTimeout(()=>f.remove(),500)}}});st.dom.style.cssText+=";position:absolute;inset:0"}catch(e){st=null}};document.head.append(s)}
+new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))boot3D()},{rootMargin:"900px"}).observe(hero);
+new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;wake()}).observe(hero);
+
+/* scroll: the photo wall drifts, and the big line lights up word by word */
+const wall=$("#wall"),cols=$$("#wall .col"),lit=$("#lit p");lit.innerHTML=lit.textContent.split(" ").map(w=>"<span>"+w+"</span>").join(" ");const words=[...lit.children];
+let sr=0;function onScroll(){sr=0;const H=innerHeight,w=wall.getBoundingClientRect();if(w.height&&w.bottom>0&&!calm)cols.forEach(c=>c.style.transform=`translateY(${(w.top-H*.6)*c.dataset.k}px)`);
+  const l=lit.getBoundingClientRect();if(l.height){const p=calm?1:(H*.86-l.top)/(l.height+H*.3);words.forEach((x,i)=>x.classList.toggle("on",p>=(i+1)/words.length))}}
+addEventListener("scroll",()=>{sr=sr||requestAnimationFrame(onScroll)},{passive:true});
 
 /* pages: every link is a real address, sections open inside their page */
-const SEC={film:"vsl",founding:"offer",people:"home",trades:"home",founder:"home",leak:"home",days:"home",ask:"brain",uses:"brain",build:"brain",safety:"brain",audit:"brain",demo:"system",numbers:"system"};
+const SEC={film:"vsl",founding:"offer",trades:"home",founder:"home",numbers:"home",demo:"home",inside:"home",logo:"home",days:"home",people:"home",leak:"home",ask:"brain",uses:"brain",build:"brain",safety:"brain",audit:"brain"};
 const need=e=>{const a=e.target.closest("[data-need],[data-msg]");if(!a)return;if(a.dataset.need){if("founding" in a.dataset&&!$("#cMsg").value)setTimeout(()=>{$("#cMsg").value="I’d like the Front desk founding offer."},0);$("#cNeed").value=a.dataset.need;if(/^I’d like to add this module/.test($("#cMsg").value))$("#cMsg").value=""}if(a.dataset.msg){$("#cNeed").value="Not sure yet, help me map it";$("#cMsg").value=a.dataset.msg}};
 document.addEventListener("click",need);
 $$("[data-mod]").forEach(b=>b.addEventListener("click",()=>{mod(b.dataset.mod);if(b.tagName==="BUTTON")location.hash="#modules"}));
-function route(){let h=location.hash.slice(1)||"home";window.nxView&&nxView(h);if(h==="logo"){if(!gate)openGate();return}const pg=SEC[h]||($(`[data-page="${CSS.escape(h)}"]`)?h:"home");
+function route(){let h=location.hash.slice(1)||"home";window.nxView&&nxView(h);const pg=SEC[h]||($(`[data-page="${CSS.escape(h)}"]`)?h:"home");
   $$(".page").forEach(p=>p.classList.toggle("on",p.dataset.page===pg));$$("#links a:not(.btn)").forEach(a=>{const on=a.hash==="#"+pg;a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
   $("#links").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded",false);if(pg!=="vsl"&&!vid.paused)vid.pause();if(pg==="vsl")setTimeout(loadVid,60);
-  sizeFlows();const s=SEC[h]&&document.getElementById(h);scrollTo({top:0,behavior:"instant"});if(s)requestAnimationFrame(()=>s.scrollIntoView({behavior:"instant"}));if(!gate&&st){st.resize();wake()}}
-addEventListener("hashchange",()=>{if(gate&&location.hash!=="#logo")leave("");else route()});
-document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash&&!gate){e.preventDefault();route()}});
+  sizeFlows();const s=SEC[h]&&document.getElementById({people:"trades",leak:"numbers"}[h]||h);scrollTo({top:0,behavior:"instant"});if(s)requestAnimationFrame(()=>s.scrollIntoView({behavior:"instant"}));if(st){st.resize();wake()}onScroll()}
+addEventListener("hashchange",route);
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();route()}});
 $("#menuBtn").onclick=()=>{$("#menuBtn").setAttribute("aria-expanded",$("#links").classList.toggle("open"))};
-let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{st&&st.resize();if(calm)wake();sizeFlows()},120)});
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{st&&st.resize();if(calm)wake();sizeFlows();onScroll()},120)});
 linkCal();
-let lp=0;(function anim(n){if(!calm&&!gate&&n-lp>45){lp=n;pics.forEach(p=>p.on&&drawPic(p,n/1000))}requestAnimationFrame(anim)})(0);
 ask(0);route();
-let introSeen=0;try{introSeen=localStorage.getItem("nx-intro");localStorage.setItem("nx-intro","1")}catch(_){}
-if(location.hash!=="#logo"&&(location.hash||introSeen||window.nxGone)){gate=false;intro.style.display="none"}else document.body.classList.add("locked");
-[gl,hero].forEach(e=>{const h=document.createElement("div");h.className="fall hold";if(e===hero)h.style.cssText="background-position:center;background-size:contain";e.append(h)});
-if(document.readyState==="complete")setTimeout(boot3D,30);else addEventListener("load",()=>setTimeout(boot3D,30));
 }
