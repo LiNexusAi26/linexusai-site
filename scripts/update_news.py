@@ -23,18 +23,25 @@ START, END = "<!-- headlines:start -->", "<!-- headlines:end -->"
 ET_ZONE = ZoneInfo("America/New_York")
 MAX_TOTAL, MAX_PER_SOURCE, MAX_AGE_DAYS, MIN_TOTAL = 10, 4, 30, 3
 
-AI = r"\bA\.?I\b|\bagents?\b|chatbot|chatgpt|openai|gemini|claude|copilot|\bvoice\b"
-OWNER = AI + r"|\breviews?\b|google business|\bmaps\b|local (search|seo|business)|missed call|receptionist|\bscams?\b"
-SCAM = r"scam|impersonat|fake|warranty|phish|fraud|small business"
+AI = r"\bA\.?I\b|chatbot|chatgpt|openai|gemini|claude|copilot"
+OWNER = AI + r"|\breviews?\b|google (business|ads|maps)|\blocal (search|seo|business)|missed calls?|receptionist|\bscams?\b"
+# TechCrunch covers all of tech, so keep to tools people use, prices and safety.
+TOOLS = (r"chatgpt|claude|gemini|copilot|chatbot|google|\bvoice\b|\bphone|\bcalls?\b|small business|\bscams?\b|"
+         r"cheaper|pric(e|ier|ing)|security|works with|customer|review|receptionist|hackers?")
+SCAM = (r"business|warranty|contractor|repair|\bhome\b(?! scams)|review|\bA\.?I\b|invoice|voice|phone|robocall|"
+        r"\btexts?\b|\bfees?\b|energy|solar|pretending|impersonat")
 # Topics that don't belong on a page for shop owners.
-SKIP = re.compile(r"\b(trump|biden|republicans?|democrats?|election|border|war|military|weapons?|deaths?|dead|dies|"
-                  r"kill\w*|murder\w*|suicid\w*|sex\w*|porn\w*|nud\w*|abus\w*|rape\w*|shooting|sponsored|webinar|"
-                  r"podcast|newsletter|techcrunch (disrupt|event))\b", re.I)
+SKIP = re.compile(r"\b(trump|biden|republicans?|democrats?|congress|election|border|war|military|weapons?|deaths?|dead|"
+                  r"dies|kill\w*|murder\w*|suicid\w*|sex\w*|porn\w*|nud\w*|abus\w*|rape\w*|shooting|sponsored|webinar|"
+                  r"podcast|newsletter|disrupt|crypto\w*|korean?|china|chinese|medical|lawsuit|sues|raises|valuation|"
+                  r"funding|startups?|founders|investors?|ipo|robots?|chips?|scoops|federal|capitalist|santa|christmas|"
+                  r"wordpress|mueller|algorithms?|tuples|ppc|seos?|crowdfunding|charit\w+|passport|work-from-home|"
+                  r"job scams|seasonal work|shoppers)\b", re.I)
 
 SOURCES = [  # name, feed, allowed link host, words a headline must contain (None = any), icon
-    ("TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/", "techcrunch.com", None, "bolt"),
+    ("TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/", "techcrunch.com", TOOLS, "bolt"),
     ("Small Business Trends", "https://smallbiztrends.com/feed", "smallbiztrends.com", OWNER, "doc"),
-    ("Search Engine Land", "https://searchengineland.com/feed", "searchengineland.com", OWNER, "star"),
+    ("Search Engine Journal", "https://www.searchenginejournal.com/feed/", "searchenginejournal.com", OWNER, "star"),
     ("FTC Consumer Alerts", "https://consumer.ftc.gov/blog/gd-rss.xml", "ftc.gov", SCAM, "lock"),
 ]
 ICONS = {
@@ -71,6 +78,21 @@ def good_link(url, host):
     return p.scheme == "https" and p.hostname and (p.hostname == host or p.hostname.endswith("." + host))
 
 
+def wanted(title, words):
+    return not SKIP.search(title) and (not words or re.search(words, title, re.I))
+
+
+def merge(new, old, words, now):
+    """Keep earlier good stories until they age out, since feeds only list the newest few."""
+    links, out = set(), []
+    for i in new + old:
+        recent = now - dt.datetime.fromisoformat(i["date"]) < dt.timedelta(days=MAX_AGE_DAYS)
+        if i["link"] not in links and recent and wanted(i["title"], words):
+            links.add(i["link"])
+            out.append(i)
+    return out
+
+
 def parse(raw, name, host, words):
     out = []
     items = list(ET.fromstring(raw).iter("item"))
@@ -83,7 +105,7 @@ def parse(raw, name, host, words):
         link, date = (it.findtext("link") or "").strip(), when(it.findtext("pubDate"))
         if not title or len(title) > 200 or not date or not good_link(link, host):
             continue
-        if SKIP.search(title) or (words and not re.search(words, title, re.I)):
+        if not wanted(title, words):
             continue
         out.append({"title": title, "link": link, "source": name, "date": date.isoformat()})
     return out
@@ -124,12 +146,13 @@ def main():
     state = json.loads(STATE.read_text("utf-8")) if STATE.exists() else {}
     by_source, worked = {}, 0
     for name, url, host, words, _ in SOURCES:
+        old = state.get(name, [])
         try:
-            by_source[name] = parse(fetch(url), name, host, words)
+            by_source[name] = merge(parse(fetch(url), name, host, words), old, words, now)
             worked += 1
             print(f"{name}: {len(by_source[name])} usable headlines")
         except Exception as e:  # one bad feed must not stop the rest
-            by_source[name] = state.get(name, [])
+            by_source[name] = merge([], old, words, now)
             print(f"::warning::{name} failed ({e}); keeping its last good headlines")
     items = pick(by_source, now)
     if not worked or len(items) < MIN_TOTAL:
