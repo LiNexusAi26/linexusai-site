@@ -102,6 +102,7 @@ def parse(raw, name, host, words):
         # Some feeds put markup or double-escaped characters in titles.
         title = re.sub(r"<[^>]+>", "", html.unescape(it.findtext("title") or ""))
         title = re.sub(r"\s+", " ", title).strip()
+        title = re.sub(r"\s+via @\w+.*$", "", title)  # drop "via @outlet, @author"
         link, date = (it.findtext("link") or "").strip(), when(it.findtext("pubDate"))
         if not title or len(title) > 200 or not date or not good_link(link, host):
             continue
