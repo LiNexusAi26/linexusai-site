@@ -1,0 +1,35 @@
+name: Update AI news
+on:
+  schedule:
+    - cron: "17 10 * * *" # 5:17 am Eastern in winter, 6:17 am in summer
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/update_news.py, .github/workflows/news.yml]
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: news
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - run: python3 scripts/update_news.py
+      - name: Save and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add news/index.html news/feed.json
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update AI news headlines"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Pushes made by a workflow don't rebuild the site on their own, so ask for it.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
