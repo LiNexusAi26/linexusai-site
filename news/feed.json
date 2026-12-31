@@ -7,30 +7,6 @@
    "date": "2026-12-30T15:27:00+00:00"
   },
   {
-   "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
-   "link": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
-   "source": "TechCrunch",
-   "date": "2026-12-30T00:02:26+00:00"
-  },
-  {
-   "title": "We dug, we pestered, we published: our favorite scoops of 2026",
-   "link": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
-   "source": "TechCrunch",
-   "date": "2026-12-29T23:23:56+00:00"
-  },
-  {
-   "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
-   "link": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
-   "source": "TechCrunch",
-   "date": "2026-12-29T20:15:00+00:00"
-  },
-  {
-   "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
-   "link": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
-   "source": "TechCrunch",
-   "date": "2026-12-29T16:05:00+00:00"
-  },
-  {
    "title": "AI will get cheaper to use, and pricier to build, in 2027",
    "link": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
    "source": "TechCrunch",
@@ -43,93 +19,64 @@
    "date": "2026-12-28T22:30:28+00:00"
   },
   {
-   "title": "Can a word-guessing game keep AI under control?",
-   "link": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-   "source": "TechCrunch",
-   "date": "2026-12-28T21:27:00+00:00"
-  },
-  {
-   "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
-   "link": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
-   "source": "TechCrunch",
-   "date": "2026-12-28T20:33:01+00:00"
-  },
-  {
-   "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
-   "link": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-   "source": "TechCrunch",
-   "date": "2026-12-27T19:32:22+00:00"
-  },
-  {
-   "title": "Asia-Pacific ends 2026 on high cyber alert",
-   "link": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
-   "source": "TechCrunch",
-   "date": "2026-12-27T17:00:00+00:00"
-  },
-  {
-   "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
-   "link": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
-   "source": "TechCrunch",
-   "date": "2026-12-26T21:30:32+00:00"
-  },
-  {
-   "title": "Study finds AI chatbots abandon safe medical advice when users push back",
-   "link": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
-   "source": "TechCrunch",
-   "date": "2026-12-26T18:25:12+00:00"
-  },
-  {
-   "title": "2026 was the year AI pace-quitting became a thing",
-   "link": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
-   "source": "TechCrunch",
-   "date": "2026-12-25T23:25:29+00:00"
-  },
-  {
-   "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
-   "link": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
-   "source": "TechCrunch",
-   "date": "2026-12-24T22:32:42+00:00"
-  },
-  {
-   "title": "Why tech made us feel insane this year",
-   "link": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
-   "source": "TechCrunch",
-   "date": "2026-12-24T16:01:28+00:00"
-  },
-  {
    "title": "Popular to-do app Things now works with ChatGPT and Claude",
    "link": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
    "source": "TechCrunch",
    "date": "2026-12-24T15:00:00+00:00"
-  },
-  {
-   "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
-   "link": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
-   "source": "TechCrunch",
-   "date": "2026-12-23T22:19:38+00:00"
-  },
-  {
-   "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
-   "link": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
-   "source": "TechCrunch",
-   "date": "2026-12-23T18:51:10+00:00"
   }
  ],
  "Small Business Trends": [],
- "Search Engine Land": [],
+ "Search Engine Journal": [
+  {
+   "title": "Top Google Ads Updates Of 2026 You Need To Revisit For 2027 via @sejournal, @brookeosmundson",
+   "link": "https://www.searchenginejournal.com/top-google-ads-updates-of-2026-you-need-to-revisit-for-2027/602039/",
+   "source": "Search Engine Journal",
+   "date": "2026-12-31T15:00:01+00:00"
+  },
+  {
+   "title": "Google Ads Expands Account Pauses For Missing Certification via @sejournal, @brookeosmundson",
+   "link": "https://www.searchenginejournal.com/google-ads-expands-account-pausing-certification/603175/",
+   "source": "Search Engine Journal",
+   "date": "2026-12-30T18:36:23+00:00"
+  },
+  {
+   "title": "4 Weekly Google Ads Checks – Catch Automation Drift Before It Wastes Budget",
+   "link": "https://www.searchenginejournal.com/catch-google-ads-automation-drift-before-it-wastes-your-budget/598638/",
+   "source": "Search Engine Journal",
+   "date": "2026-12-30T18:00:04+00:00"
+  },
+  {
+   "title": "Google Confirms Gemini Code Theft And Anti-Distillation Sampling via @sejournal, @martinibuster",
+   "link": "https://www.searchenginejournal.com/google-confirms-gemini-code-theft-and-anti-distillation-sampling/603156/",
+   "source": "Search Engine Journal",
+   "date": "2026-12-29T21:25:48+00:00"
+  },
+  {
+   "title": "AI Visibility Is The New Vanity Metric – How To Prove Revenue Instead via @sejournal, @theshelleywalsh",
+   "link": "https://www.searchenginejournal.com/ai-visibility-is-the-new-vanity-metric-how-to-prove-revenue-instead/601662/",
+   "source": "Search Engine Journal",
+   "date": "2026-12-29T13:00:15+00:00"
+  },
+  {
+   "title": "Google Ads Guide: How To Set Up, Run, And Optimize Campaigns via @sejournal, @brookeosmundson",
+   "link": "https://www.searchenginejournal.com/google-ads-guide-how-to-set-up-run-and-optimize-campaigns/568028/",
+   "source": "Search Engine Journal",
+   "date": "2026-12-28T15:00:13+00:00"
+  },
+  {
+   "title": "Anthropic Faces Backlash After Confirming Claude Desktop Spying via @sejournal, @martinibuster",
+   "link": "https://www.searchenginejournal.com/anthropic-confirms-claude-desktop-spying-was-a-test/603119/",
+   "source": "Search Engine Journal",
+   "date": "2026-12-28T09:59:49+00:00"
+  },
+  {
+   "title": "How To Check ChatGPT Search Without Memory, Per OpenAI’s Help Page via @sejournal, @MattGSouthern",
+   "link": "https://www.searchenginejournal.com/openai-explains-how-chatgpt-search-ranks-web-results/603007/",
+   "source": "Search Engine Journal",
+   "date": "2026-12-25T02:25:03+00:00"
+  }
+ ],
  "FTC Consumer Alerts": [
-  {
-   "title": "Take a pass on scammy passport websites",
-   "link": "https://consumer.ftc.gov/consumer-alerts/2026/12/take-pass-scammy-passport-websites",
-   "source": "FTC Consumer Alerts",
-   "date": "2026-12-21T11:19:00-05:00"
-  },
-  {
-   "title": "A last-minute reminder about how to avoid holiday shopping scams online",
-   "link": "https://consumer.ftc.gov/consumer-alerts/2026/12/last-minute-reminder-about-how-avoid-holiday-shopping-scams-online",
-   "source": "FTC Consumer Alerts",
-   "date": "2026-12-21T08:12:00-05:00"
-  },
   {
    "title": "Scammers are still pretending to be Chairman Andrew Ferguson",
    "link": "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-are-still-pretending-be-chairman-andrew-ferguson",
@@ -137,22 +84,10 @@
    "date": "2026-12-16T17:31:00-05:00"
   },
   {
-   "title": "Avoiding work-from-home scams this holiday season",
-   "link": "https://consumer.ftc.gov/consumer-alerts/2026/12/avoiding-work-home-scams-holiday-season",
+   "title": "Hidden fees, fuel cards, and $100 million: the FTC’s recent settlement with FleetCor",
+   "link": "https://consumer.ftc.gov/consumer-alerts/2026/12/hidden-fees-fuel-cards-and-100-million-ftcs-recent-settlement-fleetcor",
    "source": "FTC Consumer Alerts",
-   "date": "2026-12-14T10:38:00-05:00"
-  },
-  {
-   "title": "Looking for seasonal work? Steer clear of job scams",
-   "link": "https://consumer.ftc.gov/consumer-alerts/2026/12/looking-seasonal-work-steer-clear-job-scams",
-   "source": "FTC Consumer Alerts",
-   "date": "2026-12-10T09:45:00-05:00"
-  },
-  {
-   "title": "Scammers impersonate real charities on crowdfunding sites",
-   "link": "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-impersonate-real-charities-crowdfunding-sites",
-   "source": "FTC Consumer Alerts",
-   "date": "2026-12-09T14:30:00-05:00"
+   "date": "2026-12-14T14:18:00-05:00"
   },
   {
    "title": "That home warranty letter may not be what it seems",
