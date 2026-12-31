@@ -93,7 +93,7 @@ const FAQ=[
 ["What kind of businesses is this for?","Owner-operated local service businesses, like HVAC, plumbing and other trades, salons and clinics, where a ringing phone is revenue and the owner can’t always answer it."],
 ["What do I need to have ready?","A price book or SOPs in some form. A binder, a Google Doc, or what’s already in Housecall Pro or Jobber all work."],
 ["How fast can it go live?","The front desk goes live within 14 days of signing, or your setup fee is refunded. That includes your own test calls before launch."],
-["What does it cost?","The Front desk founding offer is $497 for setup, the first month free, then $149 a month, locked in. The bigger plans depend on what your shop needs, and we go over that on a 15-minute call before anything starts."],
+["What does it cost?","The Front desk founding offer, for our first 5 shops, is $497 for setup, the first month free, then $149 a month, locked in. We also have 3 pilot spots with the setup fee waived in exchange for a case study. The bigger plans depend on what your shop needs, and we go over that on a 15-minute call before anything starts."],
 ["Will my customers know it’s an AI?","Yes. It says so at the start of the call, along with a notice that calls may be recorded. We tune how it sounds with you before launch."],
 ["What about emergencies?","Gas leaks, carbon monoxide, flooding and anything unsafe go straight to a person or to 911 guidance. They never get an AI answer."],
 ["Is my data shared with other shops?","No. Your documents sit in their own locked space. If you cancel, you get your data back and our copy is deleted within 30 days."],
