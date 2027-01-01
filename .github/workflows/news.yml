@@ -1,7 +1,10 @@
 name: Update AI news
 on:
   schedule:
+    # GitHub sometimes skips a scheduled run, so there are two backups a day.
     - cron: "17 10 * * *" # 5:17 am Eastern in winter, 6:17 am in summer
+    - cron: "43 13 * * *" # 8:43 am / 9:43 am
+    - cron: "23 18 * * *" # 1:23 pm / 2:23 pm
   workflow_dispatch:
   push:
     branches: [main]
