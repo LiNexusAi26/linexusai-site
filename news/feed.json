@@ -25,7 +25,14 @@
    "date": "2026-12-24T15:00:00+00:00"
   }
  ],
- "Small Business Trends": [],
+ "Small Business Trends": [
+  {
+   "title": "LegalZoom rolls out business hub with AI guidance and expert access",
+   "link": "https://smallbiztrends.com/legalzoom-rolls-out-business-hub-with-ai-guidance-and-expert-access/",
+   "source": "Small Business Trends",
+   "date": "2027-01-02T15:27:00+00:00"
+  }
+ ],
  "Search Engine Journal": [
   {
    "title": "Top Google Ads Updates Of 2026 You Need To Revisit For 2027",
@@ -88,12 +95,6 @@
    "link": "https://consumer.ftc.gov/consumer-alerts/2026/12/hidden-fees-fuel-cards-and-100-million-ftcs-recent-settlement-fleetcor",
    "source": "FTC Consumer Alerts",
    "date": "2026-12-14T14:18:00-05:00"
-  },
-  {
-   "title": "That home warranty letter may not be what it seems",
-   "link": "https://consumer.ftc.gov/consumer-alerts/2026/12/home-warranty-letter-may-not-be-what-it-seems",
-   "source": "FTC Consumer Alerts",
-   "date": "2026-12-03T09:42:00-05:00"
   }
  ]
 }
